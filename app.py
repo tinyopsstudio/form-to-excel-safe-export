@@ -29,6 +29,9 @@ FORM_HTML = """<!doctype html>
     input, textarea, button { box-sizing: border-box; width: 100%; padding: .75rem; font: inherit; }
     button { margin-top: 1rem; cursor: pointer; }
     .notice { padding: .8rem; background: #eef8f0; border: 1px solid #b8dfc0; }
+    .details { margin-top: 2rem; padding: 1rem 1.25rem; background: #f6f7f8; border-radius: .5rem; }
+    .details h2 { margin-top: 0; font-size: 1.15rem; }
+    .details ul { padding-left: 1.25rem; }
   </style>
 </head>
 <body>
@@ -44,6 +47,15 @@ FORM_HTML = """<!doctype html>
     <textarea id="request" name="request" required maxlength="2000" rows="6"></textarea>
     <button type="submit">Submit</button>
   </form>
+  <section class="details">
+    <h2>Safe Excel export</h2>
+    <ul>
+      <li>SQLite remains the durable source of truth.</li>
+      <li>Duplicate submission IDs do not create duplicate rows.</li>
+      <li>The workbook is generated on demand and replaced atomically.</li>
+    </ul>
+    <a href="/export.xlsx">Download the current Excel export</a>
+  </section>
 </body>
 </html>"""
 
@@ -88,4 +100,7 @@ def export() -> Response:
 
 
 if __name__ == "__main__":
-    app.run(host="127.0.0.1", port=5000)
+    app.run(
+        host="127.0.0.1",
+        port=int(os.environ.get("FORM_EXPORT_PORT", "5000")),
+    )

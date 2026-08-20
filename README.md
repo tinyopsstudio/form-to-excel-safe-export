@@ -15,6 +15,8 @@ python app.py
 
 Open `http://127.0.0.1:5000`. Download the workbook from `http://127.0.0.1:5000/export.xlsx`.
 
+If port 5000 is already in use, set `FORM_EXPORT_PORT` before starting the app.
+
 ## Test
 
 ```bash
