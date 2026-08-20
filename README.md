@@ -1,0 +1,32 @@
+# Form to Excel Safe Export
+
+A small, runnable reference implementation for collecting browser form submissions and exporting them to an Excel workbook without concurrent writes corrupting the file.
+
+The durable source is SQLite. XLSX files are generated on demand with OpenPyXL and replaced atomically. Each submission receives a unique identifier and UTC timestamp, and retrying the same identifier does not create a duplicate row.
+
+## Run locally
+
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
+pip install -r requirements.txt
+python app.py
+```
+
+Open `http://127.0.0.1:5000`. Download the workbook from `http://127.0.0.1:5000/export.xlsx`.
+
+## Test
+
+```bash
+python -m unittest discover -s tests
+```
+
+## Production notes
+
+- Put authentication in front of the export route.
+- Configure TLS at the reverse proxy.
+- Change the sample fields to match the production form labels.
+- Back up the SQLite database, which is the authoritative record.
+- Use a production WSGI server instead of Flask's development server.
+
+All included names and form values are synthetic. Built by TinyOps Studio LLC.
