@@ -30,3 +30,7 @@ python -m unittest discover -s tests
 - Use a production WSGI server instead of Flask's development server.
 
 All included names and form values are synthetic. Built by TinyOps Studio LLC.
+
+## Need it adapted?
+
+TinyOps can review an existing form-to-spreadsheet workflow, identify duplicate or corruption risks, and return a written repair plan. [Buy the $99 workflow audit](https://tinyopsstudio.gumroad.com/l/workflow-audit?wanted=true&utm_source=github&utm_medium=readme&utm_campaign=form_to_excel_demo).
