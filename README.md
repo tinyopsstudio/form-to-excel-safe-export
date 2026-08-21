@@ -2,7 +2,7 @@
 
 A small, runnable reference implementation for collecting browser form submissions and exporting them to an Excel workbook without concurrent writes corrupting the file.
 
-The durable source is SQLite. XLSX files are generated on demand with OpenPyXL and replaced atomically. Each submission receives a unique identifier and UTC timestamp, and retrying the same identifier does not create a duplicate row.
+The durable source is SQLite. XLSX files are generated on demand with OpenPyXL and replaced atomically. Each submission receives a unique identifier and UTC timestamp, and retrying the same identifier does not create a duplicate row. Every export includes a raw `Submissions` worksheet plus a `Summary` worksheet with response, blank, unique, and numeric counts and averages for numeric fields. Newly introduced form fields are included automatically.
 
 ## Run locally
 

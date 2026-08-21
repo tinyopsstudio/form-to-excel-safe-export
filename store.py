@@ -12,6 +12,7 @@ from pathlib import Path
 from typing import Mapping
 
 from openpyxl import Workbook
+from openpyxl.styles import Font
 
 
 class DuplicateSubmission(ValueError):
@@ -110,6 +111,53 @@ class SubmissionStore:
             sheet.append([row.get(header, "") for header in headers])
         sheet.freeze_panes = "A2"
         sheet.auto_filter.ref = sheet.dimensions
+
+        summary = workbook.create_sheet("Summary")
+        summary.append(["Workbook Summary"])
+        summary["A1"].font = Font(bold=True, size=14)
+        summary.append([])
+        summary.append(["Total submissions", len(rows)])
+        summary.append([])
+        summary.append(
+            ["Field", "Responses", "Blank", "Unique", "Numeric responses", "Average"]
+        )
+        for cell in summary[5]:
+            cell.font = Font(bold=True)
+
+        data_headers = [
+            header
+            for header in headers
+            if header not in {"Submission ID", "Submitted At (UTC)"}
+        ]
+        for header in data_headers:
+            values = [str(row.get(header, "")).strip() for row in rows]
+            populated = [value for value in values if value]
+            numeric_values = []
+            for value in populated:
+                try:
+                    numeric_values.append(float(value.replace(",", "")))
+                except ValueError:
+                    continue
+            average = (
+                sum(numeric_values) / len(numeric_values)
+                if numeric_values
+                else None
+            )
+            summary.append(
+                [
+                    header,
+                    len(populated),
+                    len(values) - len(populated),
+                    len(set(populated)),
+                    len(numeric_values),
+                    average,
+                ]
+            )
+        summary.freeze_panes = "A6"
+        summary.auto_filter.ref = summary.dimensions
+        summary.column_dimensions["A"].width = 28
+        for column in "BCDEF":
+            summary.column_dimensions[column].width = 18
 
         file_descriptor, temp_name = tempfile.mkstemp(
             prefix="submissions-",
